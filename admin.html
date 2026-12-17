@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D4x-Hacking | لوحة الأدمن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060913;--red:#ff1e42;--cyan:#00d2ff;--green:#00e676;--gold:#ffb300;--purple:#b537f2;--mute:#9aa3c2;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060913}}
+:root[data-theme="dark"]{--bg:#060913}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{min-height:100dvh;background:radial-gradient(circle at 85% 0,rgba(255,30,66,.25),transparent 45%),radial-gradient(circle at 10% 80%,rgba(0,210,255,.18),transparent 45%),var(--bg);color:#fff;font-family:'Cairo',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+button,input,textarea,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+.orb{font-family:'Orbitron',sans-serif;direction:ltr;display:inline-block}
+.nr{color:#ff2a4b;text-shadow:0 0 12px rgba(255,30,66,.8)}.nc{color:#29e3ff;text-shadow:0 0 12px rgba(0,210,255,.8)}
+.wrap{max-width:760px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.bdg{font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--green);color:var(--green);background:rgba(0,230,118,.1)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;gap:6px;padding:8px 0;margin-bottom:10px;background:var(--bg);overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);cursor:pointer;font-weight:800;font-size:14px}
+.tabs button.on{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.card{position:relative;background:rgba(11,16,29,.9);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:-6px 0 22px rgba(255,30,66,.18),6px 0 22px rgba(0,210,255,.18)}
+.card::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1.5px;background:linear-gradient(120deg,#ff1e42,rgba(160,50,150,.5),#00d2ff);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card h3{font-size:16px;margin-bottom:10px;color:var(--cyan)}
+.fld{width:100%;background:rgba(5,8,18,.9);border:1px solid rgba(0,210,255,.35);border-radius:12px;padding:10px 12px;outline:0;font-size:14px;margin-bottom:8px}.fld:focus{border-color:var(--cyan)}
+textarea.fld{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{padding:10px 16px;border-radius:12px;border:1px solid var(--c,var(--cyan));background:color-mix(in srgb,var(--c,var(--cyan)) 18%,transparent);cursor:pointer;font-weight:800;font-size:14px;box-shadow:0 0 12px color-mix(in srgb,var(--c,var(--cyan)) 35%,transparent)}
+.btn:active{transform:scale(.96)}.btn.sm{padding:6px 12px;font-size:12px}
+.it{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-right:3px solid var(--c,#555)}
+.it b{direction:ltr;unicode-bidi:isolate;display:inline-block}.it p{overflow-wrap:anywhere;font-size:14px;margin-top:2px}.it small{color:var(--mute);font-size:11.5px}
+.rp{margin-top:6px;padding:8px;border-radius:10px;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.4);font-size:13px}
+.st{font-size:11px;padding:2px 8px;border-radius:999px;margin-inline-start:6px}
+.empty{text-align:center;color:var(--mute);padding:14px;font-size:14px}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:70;padding:10px 18px;border-radius:999px;background:#0d1428;border:1px solid var(--cyan);font-weight:700;font-size:13px;max-width:92vw}
+#gate{min-height:100dvh;display:grid;place-items:center;padding:20px}.gc{width:100%;max-width:360px;text-align:center}
+</style>
+</head>
+<body>
+<section id="gate"><div class="card gc"><h1 class="orb" style="font-size:34px"><span class="nr">D4x-</span><span class="nc">Admin</span></h1><p style="color:var(--mute);margin:8px 0 14px">اختر اسمك وأدخل كلمة المرور</p><select class="fld" id="ag"></select><input class="fld" id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password" onkeydown="if(event.key==='Enter')signP()"><button class="btn" style="width:100%" onclick="signP()">دخول</button><div id="gx" style="margin-top:12px;font-size:13px;line-height:1.8;color:#ff7088"></div><p style="color:var(--mute);font-size:12px;margin-top:10px">أول دخول: اكتب أي كلمة مرور تحبها (6 أحرف على الأقل) وتصبح كلمة مرورك.</p></div></section>
+
+<section id="panel" class="wrap hidden">
+  <div class="top"><h1 class="orb" style="font-size:22px"><span class="nr">D4x-</span><span class="nc">Admin</span></h1><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg" id="me" style="border-color:var(--cyan);color:var(--cyan)"></span><span class="bdg" id="mode"></span><button class="btn sm" onclick="FBA.out()">خروج</button></div></div>
+  <nav class="tabs" id="tabs"></nav>
+
+  <div id="t-chat">
+    <div class="card"><h3 id="adh" style="color:var(--red)">👑 رسالة الأدمن</h3><textarea class="fld" id="ax" placeholder="اكتب رسالة الأدمن..."></textarea><button class="btn" style="--c:#ff1e42" onclick="sendAdmin()">إرسال كأدمن</button></div>
+    <div class="card"><h3>إرسال باسم عضو</h3><select class="fld" id="ms"></select><textarea class="fld" id="mx" placeholder="اكتب رسالة العضو..."></textarea><button class="btn" onclick="sendMember()">إرسال باسم العضو</button></div>
+    <div class="card"><div class="top" style="margin:0 0 10px"><h3 style="margin:0">رسائل الدردشة</h3><button class="btn sm" style="--c:#ff1e42" onclick="clearChat()">مسح الكل</button></div><input class="fld" id="cs" placeholder="بحث بالاسم أو بنص الرسالة..." oninput="draw()"><div id="cl"></div></div>
+  </div>
+
+  <div id="t-ann" class="hidden">
+    <div class="card"><h3>نشر إعلان جديد</h3>
+      <div class="row"><input class="fld" id="at" placeholder="نوع الإعلان (إعلان هام)"><select class="fld" id="ac"><option value="#ff1e42">أحمر</option><option value="#00d2ff">سماوي</option><option value="#00e676">أخضر</option><option value="#ffb300">ذهبي</option><option value="#b537f2">بنفسجي</option></select></div>
+      <input class="fld" id="ah" placeholder="عنوان الإعلان"><textarea class="fld" id="ap" placeholder="نص الإعلان"></textarea><button class="btn" onclick="addAnn()">نشر الإعلان</button></div>
+    <div class="card"><h3>الإعلانات المنشورة</h3><div id="al"></div></div>
+  </div>
+
+  <div id="t-sup" class="hidden"><div class="card"><h3>🤖 الدعم الذكي — محادثات المستخدمين</h3><p style="color:var(--mute);font-size:13px;margin-bottom:8px">تصلك هنا كل رسائل المستخدمين للمساعد. استلم أي محادثة وردّ بنفسك، ثم أنهِها فتُحذف تلقائيًا.</p><div class="row" id="fl" style="margin-bottom:10px"></div><div id="sl"></div></div></div>
+
+  <div id="t-mem" class="hidden">
+    <div class="card"><h3>🆕 حسابات بانتظار الموافقة (<b id="pc">0</b>)</h3><div id="pl"></div></div>
+    <div class="card"><h3 style="color:var(--gold)">⚠ إرسال تحذير لمستخدم</h3><p style="color:var(--mute);font-size:13px;margin-bottom:8px">يظهر له وحده كإشعار في صفحته.</p><select class="fld" id="wu"></select><textarea class="fld" id="wx" placeholder="نص التحذير (مثال: يمنع الشتائم في الدردشة)"></textarea><button class="btn" style="--c:#ffb300" onclick="sendWarn()">إرسال التحذير</button><div id="wl" style="margin-top:12px"></div></div>
+    <div class="card"><h3>إنشاء حساب عضو</h3><div class="row"><input class="fld" id="mn" placeholder="اسم العضو (Ali_Dev)"><select class="fld" id="mc"><option value="#00d2ff">سماوي</option><option value="#b537f2">بنفسجي</option><option value="#00e676">أخضر</option><option value="#ffb300">ذهبي</option><option value="#ff1e42">أحمر</option></select></div><button class="btn" onclick="addMem()">إنشاء العضو</button></div>
+    <div class="card"><h3>أعضائي (حسابات الأدمن)</h3><div id="ml"></div></div>
+    <div class="card"><h3>المستخدمون المسجلون (توثيق ونقاط)</h3><div id="ul"></div></div>
+  </div>
+</section>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* ===== إعدادات Firebase: Project settings ← Your apps ← Web app ← Config (نفسها في ملف المستخدم) ===== */
+var FB={apiKey:'AIzaSyD-VlyjNI0F6NXbvm8MaJCmqyoRHysaOMk',authDomain:'d4xcommunity.firebaseapp.com',databaseURL:'https://d4xcommunity-default-rtdb.firebaseio.com',projectId:'d4xcommunity',storageBucket:'d4xcommunity.firebasestorage.app',messagingSenderId:'835721315520',appId:'1:835721315520:web:292ec9d39ac326c288d925',measurementId:'G-SFE2XX9G0N'};
+/* databaseURL: تأكد أنه نفس الرابط الظاهر أعلى صفحة Realtime Database (لو منطقتك ليست أمريكا يكون شكله https://d4xcommunity-default-rtdb.REGION.firebasedatabase.app) */
+/* الأدمنز: كل واحد بكلمة مرور خاصة به (تُحفظ في Firebase وليس في الكود) */
+var CFG={AGENTS:[{n:'Maro',e:'maro@d4x-admin.com'},{n:'Administration',e:'administration@d4x-admin.com'},{n:'Mustafa',e:'mustafa@d4x-admin.com'}]};
+/* ===== طبقة قاعدة البيانات (Firebase Realtime Database عبر REST + توكن الدخول) ===== */
+var DB=(function(){var U=(FB.databaseURL||'').replace(/\/$/,'');
+ function req(m,p,b){return (window.FBA?FBA.token():Promise.reject(new Error('no-auth'))).then(function(t){return fetch(U+'/'+p.split('/').map(encodeURIComponent).join('/')+'.json?auth='+t,{method:m,body:b})}).then(function(r){if(!r.ok)throw new Error('db '+r.status);return r})}
+ function get(p){return req('GET',p).then(function(r){return r.json()})}
+ return{get:get,all:function(){return get('').then(function(d){return d||{}})},set:function(p,v){return req('PUT',p,JSON.stringify(v))},del:function(p){return req('DELETE',p)}}})();
+var VAT=12;
+function nd(l){return 10*l+10}
+function lv(p){var l=1,r=p||0;while(r>=nd(l)){r-=nd(l);l++}return{l:l,r:r,n:nd(l)}}
+function isV(u){return u.v===1||(lv(u.pts).l>=VAT&&u.v!==0)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+var $=function(s){return document.querySelector(s)};
+var D={},last='',tab='chat',OP={},FL='all',ME='';
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function fmt(t){var d=new Date(t||0),h=d.getHours();return d.toLocaleDateString('ar-EG')+' '+(h%12||12)+':'+('0'+d.getMinutes()).slice(-2)+(h>=12?' م':' ص')}
+function list(o){return Object.keys(o||{}).map(function(k){var v=o[k];v.id=k;return v}).sort(function(a,b){return (a.t||0)-(b.t||0)})}
+var tm;function toast(x){var e=$('#toast');e.textContent=x;e.classList.remove('hidden');clearTimeout(tm);tm=setTimeout(function(){e.classList.add('hidden')},2200)}
+function put(id,h){var e=$(id);if(e.contains(document.activeElement))return;e.innerHTML=h}
+function done(){return poll()}
+function errMsg(e){var c=(e&&e.code)||'';return{'auth/invalid-credential':'كلمة المرور غير صحيحة','auth/wrong-password':'كلمة المرور غير صحيحة','auth/email-already-in-use':'كلمة المرور غير صحيحة','auth/weak-password':'كلمة المرور لازم تكون 6 أحرف على الأقل','auth/too-many-requests':'محاولات كثيرة، انتظر قليلًا','auth/operation-not-allowed':'فعّل Email/Password من Firebase ← Authentication ← Sign-in method','auth/network-request-failed':'تحقق من الاتصال بالإنترنت'}[c]||c||(e&&e.message)||'خطأ'}
+$('#ag').innerHTML=CFG.AGENTS.map(function(g,i){return '<option value="'+i+'">'+esc(g.n)+'</option>'}).join('');
+function signP(){if(!window.FBA)return $('#gx').textContent='إعدادات Firebase ناقصة';var g=CFG.AGENTS[$('#ag').value],p=$('#pw').value;if(!p)return $('#gx').textContent='اكتب كلمة المرور';$('#gx').textContent='';FBA.email(g.e,p).catch(function(x){$('#gx').textContent=errMsg(x)})}
+window.onFbUser=function(u){
+ if(!u){ME='';$('#panel').classList.add('hidden');$('#gate').classList.remove('hidden');return}
+ var g=CFG.AGENTS.filter(function(x){return x.e===(u.email||'').toLowerCase()})[0];
+ if(!g){FBA.out();$('#gx').textContent='هذا الحساب غير مصرح له';return}
+ ME=g.n;$('#gate').classList.add('hidden');$('#panel').classList.remove('hidden');init()}
+var inited=0;
+function init(){$('#me').textContent='👤 '+ME;$('#adh').textContent='👑 رسالة باسمك ('+ME+') — بخلفية الأدمن';$('#mode').textContent='☁ Firebase';go('chat');poll();if(!inited){inited=1;setInterval(poll,2000)}}
+function go(k){tab=k;$('#tabs').innerHTML=T.map(function(t){return '<button class="'+(t[0]===k?'on':'')+'" style="--c:'+t[2]+'" onclick="go(\''+t[0]+'\')">'+t[1]+(t[0]==='sup'?badge():'')+'</button>'}).join('');T.forEach(function(t){$('#t-'+t[0]).classList.toggle('hidden',t[0]!==k)})}
+function badge(){var n=list(D.sc).filter(function(s){return s.st==='wait'}).length;return n?' ('+n+')':''}
+function poll(){return DB.all().then(function(d){var s=JSON.stringify(d);if(s!==last){last=s;D=d;draw()}}).catch(function(){toast('تعذر الاتصال بقاعدة البيانات')})}
+function del(b,id,msg){return '<button class="btn sm" style="--c:#ff1e42" onclick="rm(\''+b+'\',\''+id+'\')">'+(msg||'حذف')+'</button>'}
+function rm(b,id){DB.del(b+'/'+id).then(done)}
+function draw(){
+ go(tab);
+ var ms=list(D.mem),sel=$('#ms').value;
+ $('#ms').innerHTML=ms.length?ms.map(function(m){return '<option value="'+m.id+'">'+esc(m.n)+'</option>'}).join(''):'<option value="">— أنشئ عضو أولًا من تبويب الأعضاء —</option>';
+ if(sel)$('#ms').value=sel;
+ put('#cl',list(D.chat).reverse().filter(function(m){var q=($('#cs').value||'').trim().toLowerCase();return !q||(m.u+' '+m.x).toLowerCase().indexOf(q)>-1}).map(function(m){return '<div class="it" style="--c:'+(m.c||'#00d2ff')+'"><div><b style="color:'+(m.c||'#00d2ff')+'">'+(m.a?'👑 ':'')+esc(m.u)+'</b><p>'+esc(m.x)+'</p><small>'+fmt(m.t)+'</small></div>'+'<div style="display:flex;flex-direction:column;gap:6px">'+del('chat',m.id)+((D.users||{})[m.u]&&!m.a?'<button class="btn sm" style="--c:#ffb300" onclick="warnTo(\''+m.u+'\')">⚠ تحذير</button>':'')+'</div></div>'}).join('')||'<div class="empty">لا توجد رسائل</div>');
+ put('#al',list(D.ann).reverse().map(function(a){return '<div class="it" style="--c:'+a.c+'"><div><b style="color:'+a.c+'">'+esc(a.tg||'إعلان')+'</b><p><strong>'+esc(a.h)+'</strong><br>'+esc(a.p)+'</p><small>'+fmt(a.t)+'</small></div>'+del('ann',a.id)+'</div>'}).join('')||'<div class="empty">لا توجد إعلانات</div>');
+ drawSc();
+ var AC=list(D.acct),OK=D.ok||{},P=AC.filter(function(x){return OK[x.id]!==true}).reverse();
+ $('#pc').textContent=P.length;
+ put('#pl',P.map(function(x){return '<div class="it" style="--c:#ffb300;flex-direction:column"><div style="display:flex;gap:10px;align-items:center;width:100%">'+(x.ph?'<img src="'+esc(x.ph)+'" referrerpolicy="no-referrer" style="width:46px;height:46px;border-radius:50%;flex:none;object-fit:cover">':'')+'<div style="min-width:0"><b>'+esc(x.n)+'</b><br><small style="direction:ltr;display:inline-block">'+esc(x.em)+'</small><br><small>'+esc((x.p||'').replace('.com',''))+' • '+fmt(x.t)+'</small></div></div><div class="row" style="width:100%;margin-top:8px"><button class="btn sm" style="--c:#00e676" onclick="apr(\''+x.id+'\')">✅ قبول</button><button class="btn sm" style="--c:#ff1e42" onclick="delAcct(\''+x.id+'\')">رفض وحذف</button></div></div>'}).join('')||'<div class="empty">لا توجد حسابات بانتظار الموافقة</div>');
+ var wsel=$('#wu').value;$('#wu').innerHTML=Object.keys(D.users||{}).map(function(n){return '<option value="'+n+'">'+esc(n)+'</option>'}).join('')||'<option value="">لا يوجد مستخدمون</option>';if(wsel)$('#wu').value=wsel;
+ var W=[];Object.keys(D.warn||{}).forEach(function(n){list(D.warn[n]).forEach(function(w){w.n=n;W.push(w)})});W.sort(function(p,q){return q.t-p.t});
+ put('#wl',W.slice(0,15).map(function(w){return '<div class="it" style="--c:#ffb300"><div><b>'+esc(w.n)+'</b> <small>بواسطة '+esc(w.by||'')+'</small><p>'+esc(w.x)+'</p><small>'+fmt(w.t)+'</small></div><button class="btn sm" style="--c:#ff1e42" onclick="delWarn(\''+w.n+'\',\''+w.id+'\')">حذف</button></div>'}).join('')||'<div class="empty">لا توجد تحذيرات مرسلة</div>');
+ put('#ml',ms.map(function(m){return '<div class="it" style="--c:'+m.c+';align-items:center"><div><b style="color:'+m.c+'">'+esc(m.n)+'</b>'+(m.v===1?' <span style="color:#1d9bf0">✔ موثّق</span>':'')+'</div><div style="display:flex;gap:6px"><button class="btn sm" style="--c:#1d9bf0" onclick="verM(\''+m.id+'\')">'+(m.v===1?'إلغاء':'توثيق ✔')+'</button>'+del('mem',m.id)+'</div></div>'}).join('')||'<div class="empty">لا يوجد أعضاء</div>');
+ put('#ul',AC.filter(function(x){return OK[x.id]===true}).reverse().map(function(x){var u=(D.users||{})[x.n]||{},L=lv(u.pts),v=isV(u);return '<div class="it" style="--c:#00d2ff;flex-direction:column"><div style="display:flex;gap:10px;align-items:center;width:100%">'+(x.ph?'<img src="'+esc(x.ph)+'" referrerpolicy="no-referrer" style="width:46px;height:46px;border-radius:50%;flex:none;object-fit:cover">':'')+'<div style="min-width:0"><b>'+esc(x.n)+'</b>'+(v?' <span style="color:#1d9bf0">✔ موثّق</span>':'')+'<br><small style="direction:ltr;display:inline-block">'+esc(x.em)+'</small><br><small>المستوى '+L.l+' • '+(u.pts||0)+' نقطة • '+esc((x.p||'').replace('.com',''))+'</small></div></div><div class="row" style="width:100%;margin-top:6px"><button class="btn sm" style="--c:#1d9bf0" onclick="verU(\''+x.n+'\')">'+(v?'إلغاء التوثيق':'توثيق ✔')+'</button><button class="btn sm" style="--c:#ffb300" onclick="addP(\''+x.n+'\',10)">+10 نقاط</button><button class="btn sm" style="--c:#ffb300" onclick="addP(\''+x.n+'\',100)">+100</button></div><div class="row" style="width:100%;margin-top:6px"><button class="btn sm" style="--c:#ffb300" onclick="unapr(\''+x.id+'\')">🚫 سحب الموافقة</button><button class="btn sm" style="--c:#ff1e42" onclick="delAcct(\''+x.id+'\')">🗑 حذف الحساب</button></div><div class="row" style="width:100%;margin-top:6px"><button class="btn sm" style="--c:#ffb300" onclick="warnTo(\''+x.n+'\')">⚠ تحذير</button><button class="btn sm" style="--c:#b537f2" onclick="delMsgsOf(\''+x.n+'\')">🧹 مسح رسائله</button></div></div>'}).join('')||'<div class="empty">لا يوجد مستخدمون مقبولون بعد</div>')
+}
+function sendAdmin(){var x=$('#ax').value.trim();if(!x)return toast('اكتب الرسالة أولًا');$('#ax').value='';DB.set('chat/'+uid(),{u:ME,x:x,t:Date.now(),a:1,c:'#ff1e42'}).then(done);toast('أُرسلت كأدمن')}
+function sendMember(){var id=$('#ms').value,x=$('#mx').value.trim(),m=(D.mem||{})[id];if(!m)return toast('اختر عضوًا');if(!x)return toast('اكتب الرسالة أولًا');$('#mx').value='';DB.set('chat/'+uid(),{u:m.n,x:x,t:Date.now(),c:m.c}).then(done);toast('أُرسلت باسم '+m.n)}
+function clearChat(){if(confirm('مسح كل رسائل الدردشة؟'))DB.del('chat').then(done)}
+function addAnn(){var h=$('#ah').value.trim(),p=$('#ap').value.trim();if(!h)return toast('اكتب عنوان الإعلان');DB.set('ann/'+uid(),{tg:$('#at').value.trim()||'إعلان',h:h,p:p,c:$('#ac').value,t:Date.now()}).then(done);$('#ah').value=$('#ap').value=$('#at').value='';toast('تم نشر الإعلان')}
+function verU(id){var u=(D.users||{})[id]||{};DB.set('users/'+id+'/v',isV(u)?0:1).then(done);toast(isV(u)?'أُلغي التوثيق':'تم توثيق '+id)}
+function addP(id,n){DB.set('users/'+id+'/pts',(((D.users||{})[id]||{}).pts||0)+n).then(done);toast('+'+n+' نقطة لـ '+id)}
+function verM(id){var m=(D.mem||{})[id]||{};DB.set('mem/'+id+'/v',m.v===1?0:1).then(done)}
+function apr(id){var x=(D.acct||{})[id];if(!x)return;var ps=[DB.set('ok/'+id,true)];if(!(D.users||{})[x.n])ps.push(DB.set('users/'+x.n,{uid:id,t:Date.now(),p:(x.p||'').replace('.com',''),pts:0}));Promise.all(ps).then(function(){toast('تمت الموافقة على '+x.n);poll()})}
+function unapr(id){DB.del('ok/'+id).then(done);toast('تم سحب الموافقة')}
+function delAcct(id){var x=(D.acct||{})[id];if(!x)return;if(!confirm('حذف حساب '+x.n+' نهائيًا بكل بياناته؟'))return;Promise.all([DB.del('acct/'+id),DB.del('ok/'+id),DB.del('names/'+x.n),DB.del('users/'+x.n),DB.del('sc/'+x.n),DB.del('warn/'+x.n)]).then(function(){toast('تم حذف الحساب');poll()})}
+function sendWarn(){var n=$('#wu').value,x=$('#wx').value.trim();if(!n)return toast('اختر مستخدمًا');if(!x)return toast('اكتب نص التحذير');DB.set('warn/'+n+'/'+uid(),{x:x,t:Date.now(),by:ME}).then(done);$('#wx').value='';toast('تم إرسال التحذير إلى '+n)}
+function warnTo(n){go('mem');$('#wu').value=n;$('#wx').focus();window.scrollTo(0,0)}
+function delWarn(n,id){DB.del('warn/'+n+'/'+id).then(done)}
+function delMsgsOf(n){var m=list(D.chat).filter(function(x){return x.u===n});if(!m.length)return toast('لا توجد رسائل لهذا المستخدم');if(!confirm('مسح '+m.length+' رسالة من '+n+'؟'))return;Promise.all(m.map(function(x){return DB.del('chat/'+x.id)})).then(done);toast('تم مسح الرسائل')}
+function setF(f){FL=f;drawSc()}
+function tg(n){OP[n]=!OP[n];drawSc(1)}
+function drawSc(force){
+ var F=[['all','الكل'],['wait','يطلب شخصًا'],['ai','مع الذكاء'],['mine','معي']];
+ $('#fl').innerHTML=F.map(function(f){return '<button class="btn sm" style="'+(FL===f[0]?'':'opacity:.5')+'" onclick="setF(\''+f[0]+'\')">'+f[1]+'</button>'}).join('');
+ var L=list(D.sc).reverse().filter(function(s){var st=s.st||'ai';return FL==='all'||(FL==='wait'&&st==='wait')||(FL==='ai'&&st==='ai')||(FL==='mine'&&s.ag===ME&&st==='human')});
+ var h=L.map(function(s){
+  var st=s.st||'ai',m=list(s.m),mine=s.ag===ME,ex=OP[s.id],col=st==='wait'?'#ffb300':st==='human'?'#00e676':'#29e3ff';
+  var lbl=st==='wait'?'⏳ يطلب شخصًا حقيقيًا':st==='human'?'👤 مع '+esc(s.ag):'🤖 مع الذكاء';
+  var ty=s.ty==='complaint'?' • شكوى':s.ty==='question'?' • سؤال':'';
+  var lu=m.filter(function(x){return x.f==='u'}).pop(),body='';
+  if(ex){
+   body='<div style="width:100%;margin-top:8px">'+m.map(function(x){
+    if(x.f==='s')return '<p style="text-align:center;color:var(--mute);font-size:12px;margin:6px 0">'+esc(x.x)+'</p>';
+    var sty=x.f==='u'?'background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)':x.f==='b'?'background:rgba(41,227,255,.08);border-color:rgba(41,227,255,.35)':'';
+    return '<div class="rp" style="'+sty+'"><b>'+(x.f==='b'?'🤖 المساعد':esc(x.n))+'</b> <small>'+fmt(x.t)+'</small><br>'+esc(x.x)+'</div>'}).join('')+'</div>';
+   if(st!=='human')body+='<button class="btn sm" style="--c:#00e676;margin:8px 6px 0 0" onclick="takeSc(\''+s.id+'\')">✅ استلام المحادثة</button>';
+   else if(mine)body+='<div class="row" style="width:100%;margin-top:8px"><input class="fld" id="r_'+s.id+'" placeholder="اكتب ردك على '+esc(s.u)+'..." style="margin:0"><button class="btn sm" style="--c:#00e676;flex:none" onclick="replySc(\''+s.id+'\')">رد</button></div>';
+   else body+='<p style="color:var(--mute);font-size:13px;margin-top:8px">🔒 المحادثة مع '+esc(s.ag)+' (عرض فقط)</p>';
+   body+='<button class="btn sm" style="--c:#ff1e42;margin-top:8px" onclick="endSc(\''+s.id+'\')">'+(st==='human'&&mine?'✅ إنهاء وحذف المحادثة':'🗑 حذف المحادثة')+'</button>'}
+  return '<div class="it" style="--c:'+col+';flex-direction:column"><div style="width:100%;display:flex;justify-content:space-between;gap:8px;cursor:pointer" onclick="tg(\''+s.id+'\')"><div><b>'+esc(s.u||s.id)+'</b><span class="st" style="background:'+col+'33;color:'+col+'">'+lbl+'</span><p>'+esc(lu?lu.x.slice(0,70):'')+'</p><small>'+fmt(s.t)+' • '+m.length+' رسالة'+ty+'</small></div><span>'+(ex?'▲':'▼')+'</span></div>'+body+'</div>'}).join('')||'<div class="empty">لا توجد محادثات</div>';
+ if(force)$('#sl').innerHTML=h;else put('#sl',h)}
+function takeSc(n){DB.all().then(function(d){var s=(d.sc||{})[n];if(!s)return toast('المحادثة لم تعد موجودة');if(s.st==='human'&&s.ag&&s.ag!==ME)return toast('سبقك '+s.ag+' باستلامها');var t=Date.now();return Promise.all([DB.set('sc/'+n+'/st','human'),DB.set('sc/'+n+'/ag',ME),DB.set('sc/'+n+'/at',t),DB.set('sc/'+n+'/m/'+uid(),{f:'s',x:'انضم '+ME+' إلى المحادثة',t:t}),DB.set('sc/'+n+'/t',t)]).then(function(){OP[n]=1;toast('استلمت المحادثة');poll()})})}
+function replySc(n){var e=$('#r_'+n),x=e.value.trim();if(!x)return;var t=Date.now();Promise.all([DB.set('sc/'+n+'/m/'+uid(),{f:'a',n:ME,x:x,t:t}),DB.set('sc/'+n+'/t',t)]).then(function(){e.value='';poll()})}
+function endSc(n){if(!confirm('إنهاء المحادثة مع '+n+' وحذفها نهائيًا؟'))return;DB.del('sc/'+n).then(done);toast('تم إنهاء المحادثة وحذفها')}
+function addMem(){var n=$('#mn').value.replace(/[^\w\u0600-\u06FF-]/g,'').slice(0,20);if(!n)return toast('اكتب اسم العضو');DB.set('mem/'+uid(),{n:n,c:$('#mc').value}).then(done);$('#mn').value='';toast('تم إنشاء العضو')}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+if(window.FB&&FB.apiKey){
+ const auth=getAuth(initializeApp(FB));
+ window.FBA={
+  token:()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject(new Error('no-auth')),
+  email:async(e,p)=>{try{await signInWithEmailAndPassword(auth,e,p)}catch(x){
+   if(x.code==='auth/invalid-credential'||x.code==='auth/user-not-found'){
+    try{await createUserWithEmailAndPassword(auth,e,p)}catch(y){throw y.code==='auth/email-already-in-use'?x:y}
+   }else throw x}},
+  out:()=>signOut(auth)
+ };
+ onAuthStateChanged(auth,u=>window.onFbUser&&window.onFbUser(u));
+}
+</script>
+</body>
+</html>
